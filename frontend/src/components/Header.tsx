@@ -16,7 +16,10 @@ export default function Header() {
 
   return (
     <header className="header">
-      <Link to="/" className="logo">eneba</Link>
+      <Link to="/" className="logo">
+         <span className="logo-icon" />
+         eneba
+      </Link>
       <form className="search" onSubmit={submit}>
         <input
           value={text}
