@@ -8,6 +8,7 @@ import Cart from "./pages/Cart";
 import AuthPage from "./pages/AuthPage";
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Orders";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
         <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
       </Routes>
+      <Footer />
     </>
   );
 }
