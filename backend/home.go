@@ -16,13 +16,14 @@ type Banner struct {
 	LinkURL   string `json:"linkUrl"`
 	ColorFrom string `json:"colorFrom"`
 	ColorTo   string `json:"colorTo"`
+	ImageURL  string `json:"imageUrl"`
 }
 
 // GET /api/home/banners
 func bannersHandler(db *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rows, err := db.Query(r.Context(), `
-			SELECT id, title, subtitle, cta_text, link_url, color_from, color_to
+			SELECT id, title, subtitle, cta_text, link_url, color_from, color_to, image_url
 			FROM banners WHERE active ORDER BY position`)
 		if err != nil {
 			log.Println(err)
@@ -34,7 +35,7 @@ func bannersHandler(db *pgxpool.Pool) http.HandlerFunc {
 		banners := []Banner{}
 		for rows.Next() {
 			var b Banner
-			if err := rows.Scan(&b.ID, &b.Title, &b.Subtitle, &b.CtaText, &b.LinkURL, &b.ColorFrom, &b.ColorTo); err != nil {
+				if err := rows.Scan(&b.ID, &b.Title, &b.Subtitle, &b.CtaText, &b.LinkURL, &b.ColorFrom, &b.ColorTo, &b.ImageURL); err != nil {
 				log.Println(err)
 				writeError(w, 500, "Server error")
 				return

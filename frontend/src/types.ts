@@ -45,4 +45,5 @@ export type Banner = {
   linkUrl: string;
   colorFrom: string;
   colorTo: string;
+  imageUrl: string;
 };

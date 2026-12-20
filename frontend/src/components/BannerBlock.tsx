@@ -30,7 +30,14 @@ export default function BannerBlock() {
 
   const b = banners[index];
   return (
-    <div className="banner" style={{ background: `linear-gradient(120deg, ${b.colorFrom}, ${b.colorTo})` }}>
+    <div
+      className="banner"
+      style={{
+       background: b.imageUrl
+         ? `linear-gradient(90deg, rgba(20,6,60,0.75), rgba(20,6,60,0) 60%), url(${b.imageUrl}) center / cover`
+         : `linear-gradient(120deg, ${b.colorFrom}, ${b.colorTo})`,
+  }}
+>
       <div>
         <h2>{b.title}</h2>
         <p>{b.subtitle}</p>
