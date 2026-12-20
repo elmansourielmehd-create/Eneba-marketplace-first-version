@@ -58,7 +58,7 @@ The brief says scope is open, so I chose depth in the core purchase flow over br
 - **Game covers** are the property of their respective owners and are used for demo purposes only.
 - **Banner pictures** were generated with AI (Gemini).
 - **The logo and design** are a stylized imitation made for this assignment. This project is not affiliated with Eneba.
-- **AI use:** I had no previous experience with Go, PHP or deployment. I built this step by step with Claude (chat) and also used Claude Code. Claude wrote most of the code, and I ran it, tested each step, fixed setup problems (Windows security settings, environment variables, deployment) and decided the scope. The full conversation logs are submitted with the assignment.
+- **AI use:** I had no previous experience with Go, PHP or deployment, so I built this step by step with Claude (chat) and Claude Code. including the Go backend, the React frontend and I wrote the SQL commands by the help of claude. I created and managed the Neon database, ran and verified every SQL change, deployed to Render and Vercel, tested each step, fixed setup problems, chose the scope, prepared the cover images and banners, and reset the database password after I accidentally exposed it. The AI conversation logs are included with my submission.
 - **Security note:** during development I accidentally pasted a database connection string into the chat. I reset the database password right away, and the old one no longer works. Secrets are kept in a `.env` file that is not uploaded to GitHub.
 
 ## Run it locally
